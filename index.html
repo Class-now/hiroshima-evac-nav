@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hiroshima 3D Evacuation Map</title>
-  <meta name="description" content="広島市中心部の 3D 都市モデル（PLATEAU）と DoboX の防災データで、浸水の深さと避難場所を 4 言語（やさしい日本語・English・中文・한국어）で示す Web アプリ。">
+  <meta name="description" content="Class Now が自主制作・公開する広島 3D 避難マップのデモ。PLATEAU と DoboX の公開データで、浸水の深さと避難場所を 4 言語で示します。">
   <meta name="theme-color" content="#0b5cad">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.146.0/Build/Cesium/Widgets/widgets.css">
   <link rel="stylesheet" href="css/style.css">
@@ -29,8 +29,12 @@
 
   <nav id="controls">
     <div class="row">
-      <button id="btn-near" type="button" class="primary" data-i18n="nearMe"></button>
+      <button id="btn-near" type="button" class="primary" data-i18n="nearMe" aria-describedby="location-use location-tiles"></button>
       <select id="spot-select" aria-label="Place"></select>
+    </div>
+    <div>
+      <p id="location-use" class="note" data-i18n="locationUse"></p>
+      <p id="location-tiles" class="note" data-i18n="locationTiles"></p>
     </div>
     <div class="row hazards" role="radiogroup" id="hazard-group" aria-label="Hazard"></div>
     <details id="layer-panel">
@@ -47,18 +51,31 @@
     <p id="hint" data-i18n="tapHint"></p>
     <div id="result" hidden></div>
     <footer>
+      <p class="publisher">
+        <span data-i18n="publisher">Class Now が 自分たちで 作って 公開している デモです。</span>
+        <a href="https://www.bousai.city.hiroshima.lg.jp/" data-i18n="officialPortal">広島市防災ポータル（公式の 避難情報）</a>
+      </p>
       <p class="disclaimer" data-i18n="disclaimer"></p>
       <button id="btn-sources" type="button" class="link" data-i18n="sources"></button>
     </footer>
   </section>
 
-  <dialog id="sources-dialog">
+  <dialog id="sources-dialog" aria-labelledby="sources-title">
+    <h2 id="sources-title" data-i18n="sources"></h2>
+    <p class="publisher">
+      <span data-i18n="publisher"></span>
+      <a href="https://www.bousai.city.hiroshima.lg.jp/" data-i18n="officialPortal"></a>
+    </p>
     <div id="sources-body"></div>
     <form method="dialog"><button data-i18n="close"></button></form>
   </dialog>
 
   <dialog id="onboarding" aria-labelledby="onb-title">
     <h2 id="onb-title" data-i18n="onbTitle"></h2>
+    <p class="publisher">
+      <span data-i18n="publisher"></span>
+      <a href="https://www.bousai.city.hiroshima.lg.jp/" data-i18n="officialPortal"></a>
+    </p>
     <label class="lang onb-lang">
       <span class="sr-only">Language</span>
       <select id="onb-lang" aria-label="Language"></select>

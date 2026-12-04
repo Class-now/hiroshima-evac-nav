@@ -1056,7 +1056,6 @@ function translate() {
 function sourcesHtml() {
   const river = state.river?.observed ? `（${esc(state.river.observed)} の水位日集計）` : "（未取得）";
   return `
-<h2>Data / データ</h2>
 <ul>
   <li>3D都市モデル（建築物・洪水/高潮/津波浸水想定区域）: 国土交通省 Project PLATEAU（広島市 2024年度）。<a href="https://www.mlit.go.jp/plateau/site-policy/" target="_blank" rel="noopener">利用規約</a></li>
   <li>避難所: 出典 広島県インフラマネジメント基盤（DoboX）／広島県 危機管理課「避難所情報」（CC BY 4.0、加工して作成）</li>
