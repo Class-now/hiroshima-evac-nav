@@ -1,5 +1,5 @@
 #!/bin/sh
-# 河川水位を手元（日本国内の PC）で更新してコミット・push する。セルフホストランナーを使わない場合の代わり。
+# 河川水位を手元（日本国内の PC）で更新してコミット・push し、Cloudflare Pages へ出す。セルフホストランナーを使わない場合の代わり。
 #   sh scripts/update_river.sh            # 取得 → data/river.json → テスト → コミット → push
 #   sh scripts/update_river.sh --no-push  # push しない
 # cron / launchd で毎日動かすこともできる（docs/river-data.md）。
@@ -19,6 +19,9 @@ set -eu
   fi
   git add data/river.json
   git commit -m "河川水位を更新（DoboX 水位日集計）" -- data/river.json
-  [ "${1:-}" = "--no-push" ] || git push
+  [ "${1:-}" = "--no-push" ] && exit 0
+  git push
+  # 公開先は Cloudflare Pages（2026-12-12 から。class-now.github.io は案内ページだけ）。
+  sh scripts/deploy_pages.sh
   exit 0
 }

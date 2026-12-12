@@ -9,7 +9,7 @@
 - 建物クリック → 建物属性の浸水深（L2 の最大）・継続時間・階数（無ければ高さ÷3.3m で推定）→「N階より上へ」/「低いので避難場所へ」。
 - 色分け 2 モード: 浸水深（手引きの凡例色）／上の階へ逃げられる建物（緑・赤）。
 - 4 言語（やさしい日本語・English・简体中文・한국어）。?lang= と ?spot=（station/peace/hondori/castle）で直接開ける。
-- GitHub Pages で公開: https://class-now.github.io/hiroshima-evac-nav/
+- 公開: https://hiroshima-evac-nav.pages.dev/（2026-12-12 から Cloudflare Pages。`sh scripts/deploy_pages.sh`、河川水位の日次更新でも自動で出す）。https://class-now.github.io/hiroshima-evac-nav/ は gh-pages ブランチの案内ページと応募資料（docs/pitch/out の PDF・動画）だけ
 - data/ を同梱（scripts/build_data.py、標準ライブラリだけ。出典は data/README.md）: 避難場所 442・電停 61・土砂災害警戒区域 843。元サーバーに CORS が無いので同梱が必須。
 - 電停の位置は国土数値情報 N02（広電の公開 GTFS はバスのみ）。名前の訳は GTFS translations.txt → 無ければ scripts/tram_names_manual.json。
 - 避難場所は日本語名だけ。英中韓では施設の種類（cat_*）を括弧で添える。
